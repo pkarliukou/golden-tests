@@ -1,0 +1,13 @@
+$ENTRY Go {
+  (t) = <Fcat <Fn2s #0.5> <Fnl>>
+          <Fcat <Fn2s <Fpow #125 <Fdiv #1 #3>>> <Fnl>>
+          <Fcat <Fn2s <Fpow #64 <Fdiv #1 #3>>> <Fnl>>
+          <Fcat <Fn2s <Fpow #81 #0.5>> <Fnl>>
+          <Fcat <Fn2s <Fdiv #1 #10000000>> <Fnl>>
+          <Fcat <Fn2s <Fpow #10 #21>> <Fnl>>
+          <Fcat <Fn2s <Fsub #10 #30>> <Fnl>>
+          <Fcat <Fn2s <Fadd #0.1 #0.2>> <Fnl>>
+          <Fcat <Fn2s <Fnan>> <Fnl>>
+          <Fcat <Fn2s #16> <Fnl>>
+          <Fcat <Fn2s <Fmul #4 <Fadd #5 #3>>> <Fnl>>;
+}

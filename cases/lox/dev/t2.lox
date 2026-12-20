@@ -1,0 +1,14 @@
+fun fib(n) { if (n < 2) return n; return fib(n - 1) + fib(n - 2); }
+print fib(10);
+class A { init(x) { this.x = x; } show() { return this.x; } }
+var a = A(41);
+print a.show() + 1;
+class B < A { show() { return 7; } }
+print B(7).show();
+var i = 0;
+while (i < 3) { print i; i = i + 1; }
+{ var t = "block"; print t; }
+fun make(x) { fun inner(y) { return x + y; } return inner; }
+var c = make(10);
+print c(5);
+print fib(6);

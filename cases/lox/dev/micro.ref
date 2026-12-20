@@ -1,0 +1,10 @@
+$ENTRY Go {
+  (bin s.op (e.l) (e.r)) = <Bin s.op <Ex (e.l)> <Ex (e.r)>>;
+}
+Ex { (num s.v) = s.v; }
+Bin {
+  (s.op s.l (undef)) = s.l;
+  (s.op (undef) s.r) = <Fnan>;
+  ('*' s.a s.b) = <Fmul s.a s.b>;
+  ('+' s.a s.b) = <Fadd s.a s.b>;
+}

@@ -1,0 +1,16 @@
+$ENTRY Go {
+  = <Lk1 <GBind <GFrame ((fr #0 #0 ())) #0> 'y'> 'y' #1 (stt #1 ((fr #0 #0 ())))>;
+}
+GFrame {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid = (fb s.par (e.bd));
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid = <GFrame (e.rest) s.fid>;
+}
+GBind {
+  ((bd s.nm s.val) e.rest) s.nm = (fnd s.val);
+  ((bd s.f0 s.val) e.rest) s.nm = <GBind (e.rest) s.nm>;
+  () s.nm = (no);
+}
+Lk1 {
+  (fnd s.v) s.nm s.ln (e.st) = (r s.v (e.st));
+  (no) s.nm s.ln (e.st) = <Ferr "undefined" s.ln>;
+}

@@ -1,0 +1,11 @@
+$ENTRY Go {
+  = <Probe <Mk #9 ((fr #0 #0 ()))>>;
+}
+Mk {
+  s.v (e.x) = (fr s.v #2 ()) (e.x);
+}
+Probe {
+  ((e.y)) ((e.z)) = <Fput 'TWO-ELEMS'>;
+  (fr s.a s.b (e.c)) = <Fput 'ONE-FRAME'>;
+  (s.a e.r) = <Fput 'FLAT'>;
+}

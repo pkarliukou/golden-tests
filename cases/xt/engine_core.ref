@@ -1,0 +1,122 @@
+* ============================================================
+* engine_core.ref — модельный интерпретатор таблиц преобразования
+* (SXL: Simplified eXslt Language) на субстрате refal2c/SCP4.
+* Кейс 1 «XSLT-конвейер по мотивам XT-Speedo (XSLTMark)».
+* © Корлюков Павел Николаевич (Pavel Karliukou), 2026.
+*
+* Данные-программа (лист стиля) — функция Sheet (генерируется sew.py):
+*   правило  = (rule (элементы-паттерна) (элементы-тела))
+*   паттерн  = (v s NAME) | (v e NAME) | ATOM | (el ИМЯ (атрибуты) (контент))
+*     ИМЯ     = ATOM | (v s NAME)
+*     атрибут = (ИМЯ-атрибута ЗНАЧЕНИЕ-паттерн…)   ЗНАЧЕНИЕ-паттерн: (v e NAME) | ATOM
+*     контент = список паттернов
+*   тело     = (v s NAME) | (v e NAME) | ATOM | (call App (v e NAME))
+*            | (call AppR (v e NAME))
+*            | (el (выражение-имени) (список-атрибутов) (список-тела))
+*   атрибут  = (at NAME (выражение-значения))   значение: 0..1 элемента
+*   имя/значение-выражение: ATOM | (v s NAME)
+* Узлы входа/выхода — форма разбора XML: ((ИМЯ атрибуты…) содержимое…).
+* Переменные в паттернах не повторяются; e-переменные — только хвост
+* своего списка. Первое подходящее правило выигрывает (как приоритет XSLT).
+* ============================================================
+
+* ---------- сопоставление данных-паттерна с узлом ----------
+* Аргументы: (паттерны) (узлы) (ok св-ва) | (нет)
+* Результат: (ok св-ва…) | (нет)
+M {
+  (e.pat) (e.node) e.bs = <Mseq (e.pat) (e.node) (ok e.bs)>;
+}
+
+Mseq {
+  (e.ps) (e.ns) (no) = (no);
+  () () (ok e.bs) = (ok e.bs);
+  ((v e s.nm)) (e.x) (ok e.bs) = (ok (e s.nm e.x) e.bs);
+  ((v e s.nm)) () (ok e.bs) = (ok (e s.nm) e.bs);
+  ((v s s.nm) e.ps) (s.val e.ns) (ok e.bs) = <Mseq (e.ps) (e.ns) (ok (s s.nm s.val) e.bs)>;
+  ((el (e.np) (e.ap) (e.cp)) e.ps) (((s.nm e.attrs) e.content) e.ns) (ok e.bs)
+    = <Mseq (e.ps) (e.ns) <Mseq (e.cp) (e.content) <Mseq (e.ap) (e.attrs) <M1 (e.np) (s.nm) e.bs>>>>;
+  ((s.q e.qq) e.ps) ((s.q e.qn) e.ns) (ok e.bs) = <Mseq (e.qq) (e.qn) <Mseq (e.ps) (e.ns) (ok e.bs)>>;
+  (s.p e.ps) (s.p e.ns) (ok e.bs) = <Mseq (e.ps) (e.ns) (ok e.bs)>;
+  (e.ps) (e.ns) (ok e.bs) = (no);
+}
+
+* сопоставление паттерна имени с атомом имени
+M1 {
+  (s.p) (s.p) e.bs = (ok e.bs);
+  ((v s s.nm)) (s.val) e.bs = (ok (s s.nm s.val) e.bs);
+  (e.p) (e.x) e.bs = (no);
+}
+
+* ---------- построение тела при св-вах ----------
+* Аргументы: (элементы-тела) св-ва; результат — цепочка вывода
+B {
+  () e.bs = ;
+  ((v s s.nm) e.b) e.bs = <Get (s.nm) e.bs> <B (e.b) e.bs>;
+  ((v e s.nm) e.b) e.bs = <Get (s.nm) e.bs> <B (e.b) e.bs>;
+  (s.lit e.b) e.bs = s.lit <B (e.b) e.bs>;
+  ((call App (v e s.nm)) e.b) e.bs = <Ap <Sheet> <Get (s.nm) e.bs>> <B (e.b) e.bs>;
+  ((call AppR (v e s.nm)) e.b) e.bs = <Ap <Sheet> <Rev () <Get (s.nm) e.bs>>> <B (e.b) e.bs>;
+  ((el (e.ne) (e.at) (e.ce)) e.b) e.bs
+    = ((<Bnm (e.ne) e.bs> <Bat (e.at) e.bs>) <B (e.ce) e.bs>) <B (e.b) e.bs>;
+}
+
+Bnm {
+  (s.lit) e.bs = s.lit;
+  ((v s s.nm)) e.bs = <Get (s.nm) e.bs>;
+}
+
+Bat {
+  () e.bs = ;
+  ((at s.name (e.val)) e.a) e.bs = (s.name <Bval (e.val) e.bs>) <Bat (e.a) e.bs>;
+  ((v e s.nm)) e.bs = <Get (s.nm) e.bs>;
+}
+
+Bval {
+  () e.bs = ;
+  ((v s s.nm)) e.bs = <Get (s.nm) e.bs>;
+  ((v e s.nm)) e.bs = <Get (s.nm) e.bs>;
+  (s.lit) e.bs = s.lit;
+}
+
+* ---------- поиск св-ва по имени ----------
+* Аргументы: (имя) св-ва…; результат — цепочка значения
+Get {
+  (s.n) (s s.n e.val) e.rest = e.val;
+  (s.n) (e s.n e.val) e.rest = e.val;
+  (s.n) (s s.m e.val) e.rest = <Get (s.n) e.rest>;
+  (s.n) (e s.m e.val) e.rest = <Get (s.n) e.rest>;
+  (s.n) = ;
+}
+
+* ---------- обратный порядок цепочки ----------
+Rev {
+  (e.acc) = e.acc;
+  (e.acc) s.x e.rest = <Rev (s.x e.acc) e.rest>;
+  (e.acc) (e.node) e.rest = <Rev ((e.node) e.acc) e.rest>;
+}
+
+* ---------- обход списка узлов: таблица + узел -> цепочка ----------
+Ap {
+  (e.rules) = ;
+  (e.rules) s.x e.rest = <Tr (e.rules) s.x> <Ap (e.rules) e.rest>;
+  (e.rules) (e.node) e.rest = <Tr (e.rules) (e.node)> <Ap (e.rules) e.rest>;
+}
+
+* ---------- перебор правил (первое подходящее) ----------
+* Узел передаётся списком из одного элемента (Mseq сравнивает списки).
+Tr {
+  () e.nd = ;
+  ((rule (e.pat) (e.body)) e.more) e.nd = <Sel <M (e.pat) (e.nd)> (e.body) e.nd (e.more)>;
+}
+
+Sel {
+  (no) (e.body) s.node (e.more) = <Tr (e.more) s.node>;
+  (no) (e.body) (e.node) (e.more) = <Tr (e.more) (e.node)>;
+  (ok e.bs) (e.body) s.node (e.more) = <B (e.body) e.bs>;
+  (ok e.bs) (e.body) (e.node) (e.more) = <B (e.body) e.bs>;
+}
+
+* ---------- точка входа (стиль doc: аргумент = корневой элемент) ----------
+$ENTRY Go {
+  e.doc = <Ap <Sheet> e.doc>;
+}

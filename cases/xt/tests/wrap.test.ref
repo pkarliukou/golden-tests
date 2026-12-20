@@ -1,0 +1,7 @@
+* tests/wrap.test.ref — ручной пин данных листа wrap (сравнение выходов engine/residual/test в run.sh).
+Sheet {
+  = ((rule ((el (doc) () ((v e R)))) ((el (items) () ((call App (v e R))))))
+     (rule ((el (row) () ((el (id) () ((v e ID))) (el (dept) () ((v e DEP))) (el (code) () ((v e CD))) (el (name) () ((v e NM))))))
+           ((el (item) ((at id ((v e ID))) (at src ((v e DEP)))) ((el (code) () ((v e CD))) (el (who) () ((v e NM)))))))
+);
+}

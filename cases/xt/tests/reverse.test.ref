@@ -1,0 +1,7 @@
+* tests/reverse.test.ref — ручной пин данных листа reverse (сравнение выходов engine/residual/test в run.sh).
+Sheet {
+  = ((rule ((el (doc) () ((v e R)))) ((el (out) () ((call AppR (v e R))))))
+     (rule ((el ((v s N)) ((v e AT)) ((v e KIDS)))) ((el ((v s N)) () ((call AppR (v e KIDS))))))
+     (rule ((v s X)) ((v s X)))
+);
+}

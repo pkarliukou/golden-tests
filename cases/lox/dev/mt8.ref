@@ -1,0 +1,30 @@
+$ENTRY Go {
+  = <LookUp 'y' #-1 #1 #0 (stt #1 ((fr #0 #0 ())))>;
+}
+LookUp {
+  s.nm #-1 s.ln s.fid (stt s.nx (e.fr)) = <Lk1 <GBind <GFrame (e.fr) #0> s.nm> s.nm s.ln (stt s.nx (e.fr))>;
+  s.nm s.d s.ln s.fid (stt s.nx (e.fr)) = <Lk1 <GBind <GFrame (e.fr) <Up (e.fr) s.fid s.d>> s.nm> s.nm s.ln (stt s.nx (e.fr))>;
+}
+GFrame {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid = (fb s.par (e.bd));
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid = <GFrame (e.rest) s.fid>;
+}
+Up {
+  (e.fr) s.fid #0 = s.fid;
+  (e.fr) s.fid s.d = <Up (e.fr) <Up1 <GFrame (e.fr) s.fid>> <Fsub s.d #1>>;
+}
+Up1 {
+  (fb s.par (e.bd)) = s.par;
+}
+GBind {
+  (fb s.par (e.bd)) s.nm = <GB1 (e.bd) s.nm>;
+}
+GB1 {
+  ((bd s.nm s.val) e.rest) s.nm = (fnd s.val);
+  ((bd s.f0 s.val) e.rest) s.nm = <GB1 (e.rest) s.nm>;
+  () s.nm = (no);
+}
+Lk1 {
+  (fnd s.v) s.nm s.ln (e.st) = <Fput 'FOUND'>;
+  (no) s.nm s.ln (e.st) = <Fput 'UNDEF'>;
+}

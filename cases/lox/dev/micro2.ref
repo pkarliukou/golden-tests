@@ -1,0 +1,7 @@
+$ENTRY Go {
+  (t s.a s.b) = <Bin '*' s.a s.b>;
+}
+Bin {
+  ('*' s.a s.b) = <Fmul s.a s.b>;
+  ('+' s.a s.b) = <Fadd s.a s.b>;
+}

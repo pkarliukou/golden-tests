@@ -1,0 +1,40 @@
+golden-tests
+Copyright 2026 Pavel Karliukou (Корлюков Павел Николаевич)
+
+This file is the attribution notice in the sense of section 4(d) of the
+Apache License 2.0 (see LICENSE, area A). It is informational and does not
+modify the terms of the licenses.
+
+--------------------------------------------------------------------------------
+Authorship of the 2026 material
+--------------------------------------------------------------------------------
+
+Acceptance protocols, case dossiers (XSLT, Lox, DSL), stitching benchmarks,
+verification tooling and measurements: Pavel Karliukou, 2026.
+Code — Apache License 2.0, research documents — CC BY 4.0
+(areas A and B in LICENSE-POLICY.md).
+
+The protocols restate results of the stand
+github.com/pkarliukou/karliukou-double (replication of Karliukou &
+Nemytykh 2002); see that repository's VERIFICATION.md for the
+independent-verification protocol.
+
+--------------------------------------------------------------------------------
+Third-party attribution (area C)
+--------------------------------------------------------------------------------
+
+  * Saxon-HE 13 — Saxonica Ltd., MPL 2.0 (cases/xt/lib/notices/)
+  * XT-Speedo / XSLTMark motifs — Saxonica
+    (https://github.com/Saxonica/XT-Speedo)
+  * Lox test suite and benchmarks — Crafting Interpreters, Robert C. Martin
+    (munificent), MIT (https://github.com/munificent/craftinginterpreters)
+  * loxlox (meta-case reference) — Ben Hoyt, MIT
+  * Langium arithmetics example — Eclipse Langium contributors, MIT
+    (https://langium.org)
+  * Golden-oracle outputs of lxml/libxslt, Saxon-HE, jlox and the Langium
+    CLI — © their respective authors; used as byte-level references only.
+
+Original work this stand replicates:
+A. Karliukou, A. Nemytykh, «Supercompilation of Double Interpretation.
+(How One Hour of the Machine's Time Can Be Turned to One Second)», 2002 —
+© the authors of the paper.

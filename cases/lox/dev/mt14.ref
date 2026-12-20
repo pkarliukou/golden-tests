@@ -1,0 +1,11 @@
+$ENTRY Go {
+  = <Probe <Mk>>;
+}
+Mk {
+  = (fr #1 #2 ());
+}
+Probe {
+  (e.q) = <Fput 'ONE-BRACKET'>;
+  () = <Fput 'EMPTY'>;
+  (s.a e.r) = <Fput 'FLAT'>;
+}

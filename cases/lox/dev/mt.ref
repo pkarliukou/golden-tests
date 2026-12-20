@@ -1,0 +1,9 @@
+$ENTRY Go {
+  = <Fw <Mk #5>>;
+}
+Mk {
+  s.v = (r (n s.v) (st));
+}
+Fw {
+  (r s.v s.x) = <Fput 'MATCH'>;
+}

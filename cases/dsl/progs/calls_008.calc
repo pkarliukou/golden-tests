@@ -1,0 +1,21 @@
+// семейство calls: функции с параметрами, транзитивные вызовы
+module calls
+
+def add(x, y): x + y;
+def scale(v): v * 1.125;
+def f1(x): add(x, 1.5);
+def f2(x): add(x, 2.5);
+def f3(x): add(x, 3.5);
+def f4(x): add(x, 4.5);
+def f5(x): add(x, 5.5);
+def f6(x): add(x, 6.5);
+def f7(x): add(x, 7.5);
+def f8(x): add(x, 8.5);
+scale(f1(1.25));
+scale(f2(f1(2.25)));
+scale(f3(f2(3.25)));
+scale(f4(f3(4.25)));
+scale(f5(f4(5.25)));
+scale(f6(f5(6.25)));
+scale(f7(f6(7.25)));
+scale(f8(f7(8.25)));

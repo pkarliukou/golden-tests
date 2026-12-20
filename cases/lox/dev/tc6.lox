@@ -1,0 +1,3 @@
+class A { m() { print this; } }
+var a = A();
+a.m();

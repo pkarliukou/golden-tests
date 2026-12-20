@@ -1,0 +1,93 @@
+* calc_eval.ref — модельный интерпретатор Arithmetics на субстрате SCP4/refal2c.
+* Кейс B «DSL-фреймворки» (цель: eclipse-langium/langium examples/arithmetics).
+* Вход (--input term): AST-термы (calc_parse.py --term):
+*   (mod ИМЯ (стм...)); стм = (defc ИМЯ выр) | (def ИМЯ (парам...) выр) | (ev #N 'текст' выр)
+*   выр = (num #Ч) | (bin ОП выр выр) | (call имя имя (выр...))
+* Выход: цепочка атомов-строк, байт-в-байт как CLI Langium (Node 22).
+* Семантика (их evaluator.ts): контекст ПОСЛЕДОВАТЕЛЬНЫЙ; undefined СПРАВА в
+* бинарной операции -> вернуть левый; undefined СЛЕВА -> NaN; значения =
+* число | (fn ...) | (undef).
+* © Корлюков Павел Николаевич (Pavel Karliukou), 2026.
+
+$ENTRY Go {
+  (mod s.m (e.stmts)) = <Lines <Run (e.stmts) () ()> ()>;
+}
+
+* Run: [стм-скобка, ctx-скобка, acc-скобка] -> acc-скобка (в обратном порядке)
+Run {
+  ((defc s.nm (e.x)) e.rs) (e.ctx) (e.acc)
+    = <Run (e.rs) ((s.nm <Ex (e.x) (e.ctx)>) e.ctx) (e.acc)>;
+  ((def s.nm (e.ps) (e.x)) e.rs) (e.ctx) (e.acc)
+    = <Run (e.rs) ((s.nm (fn (e.ps) (e.x))) e.ctx) (e.acc)>;
+  ((ev s.line s.text (e.x)) e.rs) (e.ctx) (e.acc)
+    = <Run (e.rs) (e.ctx) ((s.line s.text <Sval <Ex (e.x) (e.ctx)>>) e.acc)>;
+  () (e.ctx) (e.acc) = (e.acc);
+}
+
+* Ex: [выр-скобка, ctx-скобка] -> значение (число | (undef))
+Ex {
+  (num s.v) (e.ctx) = s.v;
+  (bin s.op (e.l) (e.r)) (e.ctx)
+    = <Bin s.op <Ex (e.l) (e.ctx)> <Ex (e.r) (e.ctx)>>;
+  (call s.lc s.src (e.args)) (e.ctx) = <Call s.lc (e.args) (e.ctx)>;
+}
+
+* Bin: [оператор, левый, правый] -> значение (guard: правый undefined -> левый)
+Bin {
+  s.op s.l (undef) = s.l;
+  s.op (undef) (undef) = (undef);
+  s.op (undef) s.r = <Fnan>;
+  '+' s.a s.b = <Fadd s.a s.b>;
+  '-' s.a s.b = <Fsub s.a s.b>;
+  '*' s.a s.b = <Fmul s.a s.b>;
+  '/' s.a s.b = <Fdiv s.a s.b>;
+  '^' s.a s.b = <Fpow s.a s.b>;
+  '%' s.a s.b = <Fmod s.a s.b>;
+}
+
+* Call: [имя-lc, арги-скобка, ctx-скобка] -> значение
+Call {
+  s.lc (e.args) (e.ctx) = <Call2 <Look s.lc (e.ctx)> (e.args) (e.ctx)>;
+}
+
+Call2 {
+  (fn (e.ps) (e.b)) (e.args) (e.ctx)
+    = <Ex (e.b) <Bind (e.ps) (e.args) (e.ctx) (e.ctx)>>;
+  (undef) (e.args) (e.ctx) = (undef);
+  s.v (e.args) (e.ctx) = s.v;
+}
+
+* Bind: [парамы, арги, ctx-вызывающего, loc] -> loc-скобка (параметры впереди)
+* арги вычисляются в контексте ВЫЗЫВАЮЩЕГО (их localContext)
+Bind {
+  (s.p e.ps) ((e.a) e.as) (e.call) (e.loc)
+    = <Bind (e.ps) (e.as) (e.call) ((s.p <Ex (e.a) (e.call)>) e.loc)>;
+  () () (e.call) (e.loc) = (e.loc);
+}
+
+* Look: [имя-lc, ctx-скобка] -> значение | (undef)
+Look {
+  s.nm ((s.nm s.v) e.rest) = s.v;
+  s.nm ((s.nm (e.v)) e.rest) = (e.v);
+  s.nm ((s.x s.v) e.rest) = <Look s.nm (e.rest)>;
+  s.nm ((s.x (e.v)) e.rest) = <Look s.nm (e.rest)>;
+  s.nm () = (undef);
+}
+
+* Sval: значение -> атом-строка (JS Number::toString | 'undefined')
+Sval {
+  (undef) = 'undefined';
+  s.v = <Fn2s s.v>;
+}
+
+* Lines: [записи-скобка, acc-скобка] -> цепочка атомов-строк (прямой порядок)
+Lines {
+  ((s.line s.text s.val) e.rs) (e.acc)
+    = <Lines (e.rs) (<MkLine s.line s.text s.val> e.acc)>;
+  () (e.acc) = e.acc;
+}
+
+MkLine {
+  s.line s.text s.val
+    = <Fcat 'line ' <Fn2s s.line> ': ' s.text ' ===> ' s.val <Fnl>>;
+}

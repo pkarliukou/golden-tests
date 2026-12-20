@@ -1,0 +1,7 @@
+* tests/copy.test.ref — ручной пин данных листа copy (сравнение выходов engine/residual/test в run.sh).
+Sheet {
+  = ((rule ((el (doc) () ((v e R)))) ((el (out) () ((call App (v e R))))))
+     (rule ((el ((v s N)) ((v e AT)) ((v e KIDS)))) ((el ((v s N)) () ((call App (v e KIDS))))))
+     (rule ((v s X)) ((v s X)))
+);
+}

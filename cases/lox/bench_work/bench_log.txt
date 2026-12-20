@@ -1,0 +1,51 @@
+fib.lox              jlox        0.844s rc=0
+fib.lox              lox_py      8.939s rc=0
+fib.lox              loxeval    24.363s rc=0
+fib.lox              sewn       40.148s rc=0
+fib.lox              вывод sewn==jlox (без таймингов): True (1 строк)
+binary_trees.lox     jlox        2.141s rc=0
+binary_trees.lox     lox_py     26.661s rc=0
+binary_trees.lox     loxeval    86.754s rc=0
+binary_trees.lox     sewn      145.762s rc=0
+binary_trees.lox     вывод sewn==jlox (без таймингов): True (17 строк)
+trees.lox            jlox        2.057s rc=0
+trees.lox            lox_py     17.100s rc=0
+trees.lox            loxeval   223.592s rc=0
+trees.lox            sewn      319.196s rc=0
+trees.lox            вывод sewn==jlox (без таймингов): True (10 строк)
+method_call.lox      jlox        0.443s rc=0
+method_call.lox      lox_py      0.675s rc=0
+method_call.lox      loxeval     2.175s rc=0
+method_call.lox      sewn        3.439s rc=0
+method_call.lox      вывод sewn==jlox (без таймингов): True (2 строк)
+properties.lox       jlox        0.584s rc=0
+properties.lox       lox_py      1.619s rc=0
+properties.lox       loxeval     6.162s rc=0
+properties.lox       sewn       12.258s rc=0
+properties.lox       вывод sewn==jlox (без таймингов): True (0 строк)
+instantiation.lox    jlox        0.466s rc=0
+instantiation.lox    lox_py      1.073s rc=0
+instantiation.lox    loxeval     4.259s rc=0
+instantiation.lox    sewn        5.712s rc=0
+instantiation.lox    вывод sewn==jlox (без таймингов): True (0 строк)
+invocation.lox       jlox        0.415s rc=0
+invocation.lox       lox_py      0.821s rc=0
+invocation.lox       loxeval     4.000s rc=0
+invocation.lox       sewn        7.765s rc=0
+invocation.lox       вывод sewn==jlox (без таймингов): True (0 строк)
+zoo.lox              jlox        0.494s rc=0
+zoo.lox              lox_py      0.728s rc=0
+zoo.lox              loxeval     2.288s rc=0
+zoo.lox              sewn        3.459s rc=0
+zoo.lox              вывод sewn==jlox (без таймингов): True (0 строк)
+equality.lox         jlox        0.583s rc=0
+equality.lox         lox_py      5.424s rc=0
+equality.lox         loxeval    16.843s rc=0
+equality.lox         sewn       31.168s rc=0
+equality.lox         вывод sewn==jlox (без таймингов): True (3 строк)
+string_equality.lox  jlox        0.934s rc=0
+string_equality.lox  lox_py     14.543s rc=0
+string_equality.lox  loxeval    54.738s rc=0
+string_equality.lox  sewn      136.750s rc=3
+string_equality.lox  вывод sewn==jlox (без таймингов): False (3 строк)
+saved build/bench_results.json

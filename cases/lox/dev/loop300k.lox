@@ -1,0 +1,4 @@
+fun g(x) { return x + 1; }
+var i = 0;
+while (i < 300000) { i = g(i); }
+print i;

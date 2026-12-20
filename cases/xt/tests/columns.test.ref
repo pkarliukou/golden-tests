@@ -1,0 +1,7 @@
+* tests/columns.test.ref — ручной пин данных листа columns (сравнение выходов engine/residual/test в run.sh).
+Sheet {
+  = ((rule ((el (table) () ((v e R)))) ((el (table) () ((call App (v e R))))))
+     (rule ((el (row) () ((v e R)))) ((el (row) () ((call App (v e R))))))
+     (rule ((el ((v s N)) ((v e AT)) ((v e KIDS)))) ((el (column) ((at name ((v s N))) (at value ((v e KIDS)))) ())))
+);
+}

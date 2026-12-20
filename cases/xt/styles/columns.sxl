@@ -1,0 +1,6 @@
+# columns.sxl — «columns» (мотив creation): table → table, row → row,
+# листовой элемент → <column name="{name()}" value="{.}"/>; текст — пусто
+# (золотой эквивалент styles/columns.xsl).
+(rule ((el (table) () ((v e R)))) ((el (table) () ((call App (v e R))))))
+(rule ((el (row) () ((v e R)))) ((el (row) () ((call App (v e R))))))
+(rule ((el ((v s N)) ((v e AT)) ((v e KIDS)))) ((el (column) ((at name ((v s N))) (at value ((v e KIDS)))) ())))

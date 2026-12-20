@@ -1,0 +1,25 @@
+$ENTRY Go {
+  = <Fw <Def 'x' (n #1) #0 (stt #1 ((fr #0 #0 ())))>>;
+}
+Def {
+  s.nm s.val s.fid (stt s.nx (e.fr)) = (stt s.nx (DefF (e.fr) s.fid s.nm s.val));
+}
+DefF {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid s.nm s.val = (fr s.fid s.par (bd s.nm s.val) (e.bd)) e.rest;
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid s.nm s.val = (fr s.f0 s.par (e.bd)) <DefF (e.rest) s.fid s.nm s.val>;
+}
+Fw {
+  (stt s.nx (e.fr)) = <Fw2 <GFrame (e.fr) #0> 'x'>;
+}
+GFrame {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid = (fb s.par (e.bd));
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid = <GFrame (e.rest) s.fid>;
+}
+Fw2 {
+  (fb s.par (e.bd)) s.nm = <GB1 (e.bd) s.nm>;
+}
+GB1 {
+  ((bd s.nm s.val) e.rest) s.nm = <Fput 'DEF-ROUNDTRIP-OK'>;
+  ((bd s.f0 s.val) e.rest) s.nm = <GB1 (e.rest) s.nm>;
+  () s.nm = <Fput 'NOT-FOUND'>;
+}

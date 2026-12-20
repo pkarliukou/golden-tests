@@ -1,0 +1,6 @@
+$ENTRY Go {
+  = <Mk #5>;
+}
+Mk {
+  s.v = (r (n s.v) (st));
+}

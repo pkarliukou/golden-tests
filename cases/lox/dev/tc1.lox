@@ -1,0 +1,2 @@
+class A { m() { print this; } }
+A().m();

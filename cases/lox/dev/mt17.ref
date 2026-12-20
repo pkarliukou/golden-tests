@@ -1,0 +1,16 @@
+$ENTRY Go {
+  = <Fw <Def 'x' (n #1) #0 (stt #1 ((fr #0 #0 ())))>>;
+}
+Def {
+  s.nm s.val s.fid (stt s.nx (e.fr)) = (stt s.nx (<DefF (e.fr) s.fid s.nm s.val>));
+}
+DefF {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid s.nm s.val = (fr s.fid s.par ((bd s.nm s.val) (e.bd))) e.rest;
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid s.nm s.val = (fr s.f0 s.par (e.bd)) <DefF (e.rest) s.fid s.nm s.val>;
+}
+Fw {
+  (stt s.nx (e.fr)) = <Fd1 <Fdump (e.fr)>>;
+}
+Fd1 {
+  s.a = <Ferr "DUMPED" #1>;
+}

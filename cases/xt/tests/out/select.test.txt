@@ -1,0 +1,1 @@
+<rec><who>John</who><sur>Smith</sur><where>Riga</where></rec>

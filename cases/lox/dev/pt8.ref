@@ -1,0 +1,7 @@
+$ENTRY Go {
+  = <T <Fge #1 #2>>;
+}
+T {
+  (bt) = hit-bt;
+  (bf) = hit-bf;
+}

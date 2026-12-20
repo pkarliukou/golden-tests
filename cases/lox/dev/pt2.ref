@@ -1,0 +1,8 @@
+$ENTRY Go {
+  = <T3 (bt) (stt #2 ((fr #1 #0 ()) (fr #0 #0 ()))) #1>;
+}
+
+T3 {
+  (bt) (stt s.nx ((fr s.f s.p (e.bd)) e.rest)) s.x = hit;
+  (e.a) (e.b) s.x = miss;
+}

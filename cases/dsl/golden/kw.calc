@@ -1,0 +1,7 @@
+Module kw
+DEF a: 5;
+Def b: 6;
+def c: 7;
+a;
+B;
+c;

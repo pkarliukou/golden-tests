@@ -1,0 +1,9 @@
+$ENTRY Go {
+  = <Fw <Mk #5>>;
+}
+Mk {
+  s.v = ((n s.v) x);
+}
+Fw {
+  (s.w x) = <Fput 'SVAR-BRACKET-OK'>;
+}

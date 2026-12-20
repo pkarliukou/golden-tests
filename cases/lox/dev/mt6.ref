@@ -1,0 +1,7 @@
+$ENTRY Go {
+  = <Fw ((fr #0 #0 ()) (fr #1 #0 ())) #1>;
+}
+Fw {
+  ((fr s.fid s.par (e.bd)) e.rest) s.fid = <Fput 'G1-MATCH'>;
+  ((fr s.f0 s.par (e.bd)) e.rest) s.fid = <Fw (e.rest) s.fid>;
+}

@@ -1,0 +1,8 @@
+* tests/select.test.ref — ручной пин данных листа select (сравнение выходов engine/residual/test в run.sh).
+Sheet {
+  = ((rule ((el (doc) () ((v e R)))) ((el (rec) () ((call App (v e R))))))
+     (rule ((el (row) () ((el (id) () ('0432')) (el (firstname) () ((v e F))) (el (lastname) () ((v e L))) (el (city) () ((v e C))))))
+           ((el (who) () ((v e F))) (el (sur) () ((v e L))) (el (where) () ((v e C)))))
+     (rule ((el (row) () ((v e K)))) ())
+);
+}

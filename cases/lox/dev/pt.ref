@@ -1,0 +1,17 @@
+$ENTRY Go {
+  = <Chk <Prune (stt #1 ((fr #1 #0 ((bd 'x'))) (fr #0 #0 ()))) #1>>;
+}
+
+Chk {
+  (stt s.nx (e.fr)) = <Fput <Fcat "OK nx=" <Fj2s s.nx>>>;
+}
+
+Prune {
+  (stt s.nx ((fr s.f s.p (e.bd)) e.rest)) s.x = <Prune3 <Fge s.f s.x> (stt s.nx ((fr s.f s.p (e.bd)) e.rest)) s.x>;
+  (stt s.nx ()) s.x = (stt s.nx ());
+}
+
+Prune3 {
+  (bt) (stt s.nx ((fr s.f s.p (e.bd)) e.rest)) s.x = <Prune (stt s.nx (e.rest)) s.x>;
+  (bf) st s.x = st;
+}

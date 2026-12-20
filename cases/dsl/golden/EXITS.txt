@@ -1,0 +1,5 @@
+exit recursions = 1
+exit t1_div0 = 1
+exit t2_arity = 1
+exit t3_unknown = 1
+exit dup = 1

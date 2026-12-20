@@ -1,0 +1,5 @@
+# reverse.sxl — «reverse» (мотив backwards): doc → <out> с детьми в обратном
+# порядке; любой элемент — с реверснутыми детьми (золотой эквивалент styles/reverse.xsl).
+(rule ((el (doc) () ((v e R)))) ((el (out) () ((call AppR (v e R))))))
+(rule ((el ((v s N)) ((v e AT)) ((v e KIDS)))) ((el ((v s N)) () ((call AppR (v e KIDS))))))
+(rule ((v s X)) ((v s X)))

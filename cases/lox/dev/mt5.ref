@@ -1,0 +1,9 @@
+$ENTRY Go {
+  = <Fw <Mk>>;
+}
+Mk {
+  = (fn #1);
+}
+Fw {
+  (fn s.q) = <Fput 'NESTED-SVAR-OK'>;
+}

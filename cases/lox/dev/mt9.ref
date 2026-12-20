@@ -1,0 +1,6 @@
+$ENTRY Go {
+  = <LU 'y' #-1 1 #0 (stt #1 ((fr #0 #0 ())))>;
+}
+LU {
+  (e.all) = <Fput 'ANY'>;
+}

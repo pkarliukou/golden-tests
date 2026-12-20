@@ -1,0 +1,7 @@
+var a = 1;
+var b = a + 2;
+print b * 3;
+print "hi " + "there";
+print nil;
+print 1 > 2;
+print !(1 == 2);

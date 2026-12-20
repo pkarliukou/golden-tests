@@ -1,0 +1,2 @@
+module t
+def f(x, x): x;

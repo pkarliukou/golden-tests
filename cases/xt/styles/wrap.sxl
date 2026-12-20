@@ -1,0 +1,6 @@
+# wrap.sxl — «wrap» (мотив avts): row → <item id="{id}" src="{dept}"> +
+# <code>{code}</code><who>{name}</who> (AVT из дочерних элементов)
+# (золотой эквивалент styles/wrap.xsl).
+(rule ((el (doc) () ((v e R)))) ((el (items) () ((call App (v e R))))))
+(rule ((el (row) () ((el (id) () ((v e ID))) (el (dept) () ((v e DEP))) (el (code) () ((v e CD))) (el (name) () ((v e NM))))))
+      ((el (item) ((at id ((v e ID))) (at src ((v e DEP)))) ((el (code) () ((v e CD))) (el (who) () ((v e NM)))))))

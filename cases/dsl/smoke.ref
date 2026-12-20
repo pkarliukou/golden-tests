@@ -1,0 +1,3 @@
+$ENTRY Go {
+  (demo s.a s.b) = <Fcat 'sum=' <Fn2s <Fadd s.a s.b>> <Fnl>>;
+}

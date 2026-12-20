@@ -1,0 +1,3 @@
+print clock();
+var t = clock();
+print clock() >= t;
