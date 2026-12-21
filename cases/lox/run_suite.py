@@ -188,7 +188,8 @@ class Test:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--interp", required=True, help="команда интерпретатора")
-    ap.add_argument("--root", default="/home/user/craftinginterpreters")
+    ap.add_argument("--root", default=os.environ.get(
+        "CRAFTINGINTERPRETERS", "/home/user/craftinginterpreters"))
     ap.add_argument("--filter", default=None, help="префикс относительно test/")
     ap.add_argument("--lang", default="java")
     ap.add_argument("--json", default=None)

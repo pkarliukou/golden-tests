@@ -11,6 +11,7 @@ run.py — матрица замеров Кейса B (Arithmetics):
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -22,9 +23,14 @@ GOLDEN = os.path.join(HERE, "golden")
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "refal2c"))
 from refal2c import parse_file, emit_c
 
-NODE = "/home/user/tools/node22/bin/node"
-CLI = "/home/user/langium/examples/arithmetics/bin/cli.js"
-A = "/home/user/langium/examples/arithmetics"
+# Внешние оракулы Кейса B: Langium arithmetics (нужна сборка под Node >= 21)
+# и сам Node. Переопределение: LANGIUM_ARITH (корень arithmetics), NODE.
+A = os.environ.get("LANGIUM_ARITH", "/home/user/langium/examples/arithmetics")
+CLI = os.path.join(A, "bin", "cli.js")
+NODE = os.environ.get("NODE") or (
+    "/home/user/tools/node22/bin/node"
+    if os.path.exists("/home/user/tools/node22/bin/node")
+    else shutil.which("node") or "node")
 BENCH = 30
 COMPILER = "gcc"
 
