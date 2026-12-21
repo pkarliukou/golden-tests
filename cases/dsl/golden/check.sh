@@ -1,8 +1,36 @@
-A=/home/user/langium/examples/arithmetics
-cd /home/user/karliukou_double/bench/dsl
-for f in $A/example/example.calc $A/example/recursions.calc /tmp/p/prec.calc /tmp/p/kw.calc /tmp/p/paren.calc /tmp/p/dup.calc /tmp/p/t1_div0.calc /tmp/p/t2_arity.calc /tmp/p/t3_unknown.calc /tmp/p/t4_fwd.calc; do
-  base=$(basename $f)
-  /home/user/tools/node22/bin/node $A/bin/cli.js eval "$f" >/tmp/p/g.out 2>/tmp/p/g.err; ge=$?
-  python3 calc_parse.py "$f" >/tmp/p/o.out 2>/tmp/p/o.err; oe=$?
-  if [ "$ge" = "$oe" ] && cmp -s /tmp/p/g.out /tmp/p/o.out && cmp -s /tmp/p/g.err /tmp/p/o.err; then echo "GOLDEN-OK $base"; else echo "GOLDEN-DIFF $base (exit $ge/$oe)"; diff /tmp/p/g.out /tmp/p/o.out | head -4; diff /tmp/p/g.err /tmp/p/o.err | head -8; fi
+#!/bin/bash
+# check.sh — сверка архивированных golden DSL (cases/dsl/golden) с двумя
+# оракулами: настоящим Langium arithmetics CLI (example*.calc из корпуса
+# Langium + локальные .calc рядом) и зеркалом calc_parse.py.
+# Входы берутся ИЗ РЕПОЗИТОРИЯ (golden/*.calc), ничего из /tmp не нужно.
+# Ожидаемые exit — EXITS.txt ("exit NAME = N", по умолчанию 0).
+# Окружение: LANGIUM_ARITH (default /home/user/langium/examples/arithmetics),
+#            NODE (default: node из PATH; нужен >= 21 — langium-cli).
+set -u
+G=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+DSL=$(dirname "$G")
+A=${LANGIUM_ARITH:-/home/user/langium/examples/arithmetics}
+NODE=${NODE:-node}
+ok=0; bad=0
+for f in "$G"/*.calc; do
+  base=$(basename "$f" .calc)
+  ge=$(sed -n "s/^exit $base = //p" "$G/EXITS.txt"); ge=${ge:-0}
+  tmp=$(mktemp -d)
+  "$NODE" "$A/bin/cli.js" eval "$f" >"$tmp/g.out" 2>"$tmp/g.err"; arc=$?
+  python3 "$DSL/calc_parse.py" "$f" >"$tmp/o.out" 2>"$tmp/o.err"; orc=$?
+  if [ "$arc" = "$ge" ] && [ "$orc" = "$ge" ] \
+     && cmp -s "$tmp/g.out" "$G/$base.golden.out" && cmp -s "$tmp/g.err" "$G/$base.golden.err" \
+     && cmp -s "$tmp/o.out" "$G/$base.golden.out" && cmp -s "$tmp/o.err" "$G/$base.golden.err"; then
+    echo "GOLDEN-OK $base.calc"; ok=$((ok+1))
+  else
+    echo "GOLDEN-DIFF $base.calc (exit langium=$arc mirror=$orc expected=$ge)"
+    diff "$G/$base.golden.out" "$tmp/g.out" | head -4
+    diff "$G/$base.golden.err" "$tmp/g.err" | head -8
+    diff "$G/$base.golden.out" "$tmp/o.out" | head -4
+    diff "$G/$base.golden.err" "$tmp/o.err" | head -8
+    bad=$((bad+1))
+  fi
+  rm -rf "$tmp"
 done
+echo "golden-ok=$ok golden-diff=$bad"
+[ "$bad" = 0 ]

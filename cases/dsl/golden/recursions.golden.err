@@ -1,1 +1,7 @@
-File golden/recursions.calc doesn't exist.
+There are validation errors:
+line 3: Recursion is not allowed [fun1()] [fun1]
+line 12: Recursion is not allowed [fun2()->fun4()->fun1()] [fun1]
+line 6: Recursion is not allowed [fun2()->fun4()->fun1()] [fun4]
+line 3: Recursion is not allowed [fun2()->fun4()->fun1()] [fun2]
+line 18: Recursion is not allowed [fun6()->fun5()] [fun5]
+line 15: Recursion is not allowed [fun6()->fun5()] [fun6]
