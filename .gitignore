@@ -1,0 +1,10 @@
+# локальная раскладка для CI/прогонов (создаётся симлинками)
+_stand/
+/bench
+/cases/refal2c
+
+# артефакты прогонов
+**/build/
+cases/xt/tests/out/
+__pycache__/
+*.pyc

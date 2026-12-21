@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: СУДЬЯ — XSLT 90/90 · Lox 239/0/15/556 · ссылки
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout архива
+        uses: actions/checkout@v4
+
+      - name: Checkout стенда (нужен refal2c и bench/)
+        uses: actions/checkout@v4
+        with:
+          repository: pkarliukou/karliukou-double
+          path: _stand/karliukou-double
+
+      - name: Checkout первоисточников Lox (официальный сьют, MIT)
+        run: git clone --depth 1 https://github.com/munificent/craftinginterpreters.git "$RUNNER_TEMP/ct"
+
+      - name: Раскладка стенда в архиве (линковки, как локально)
+        # run.py ищет refal2c по <корень>/bench/refal2c, run.sh — по ../refal2c
+        run: |
+          ln -sfn _stand/karliukou-double/bench bench
+          ln -sfn ../_stand/karliukou-double/bench/refal2c cases/refal2c
+
+      - name: Инструменты
+        run: |
+          python3 --version
+          gcc --version | head -1
+          java -version 2>&1 | head -1
+          python3 -m pip install --quiet lxml
+
+      - name: «Кейс 1» XSLT — золотая матрица (ожидается 90/90)
+        # run.py не возвращает ненулевой код при провале золота — судья grep
+        # (тот же приём, что в CI стенда для fam/matrix.py)
+        run: |
+          python3 cases/xt/run.py | tee "$RUNNER_TEMP/xt.out"
+          grep -q "GOLDEN: 90 / 90" "$RUNNER_TEMP/xt.out"
+          grep -q "сбои: нет" "$RUNNER_TEMP/xt.out"
+
+      - name: «Кейс C» Lox — официальный сьют, зеркало (ожидается 239/0/15/556)
+        # run_suite.py сам возвращает exit 1 при failed > 0
+        run: |
+          python3 cases/lox/run_suite.py \
+            --interp "python3 $PWD/cases/lox/lox_py.py" \
+            --root "$RUNNER_TEMP/ct" \
+            --json "$RUNNER_TEMP/lox.json"
+
+      - name: Документация — внутренние ссылки
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+          SKIP = {'_stand', '.git', 'build', 'bin', 'bench_work', 'dev',
+                  '__pycache__', 'node_modules'}
+          bad = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in SKIP]
+              for fn in files:
+                  if not fn.endswith('.md'):
+                      continue
+                  p = os.path.join(root, fn)
+                  text = open(p, encoding='utf-8').read()
+                  for m in re.finditer(r'\]\(([^)\s]+)\)', text):
+                      link = m.group(1)
+                      if link.startswith(('http://', 'https://', 'mailto:', '#')):
+                          continue
+                      link = link.split('#')[0]
+                      if not link:
+                          continue
+                      target = os.path.normpath(os.path.join(root, link))
+                      if not os.path.exists(target):
+                          bad.append(f'{p}: {link}')
+          if bad:
+              print('БИТЫЕ ВНУТРЕННИЕ ССЫЛКИ:')
+              print('\n'.join(bad))
+              sys.exit(1)
+          print('внутренние ссылки OK')
+          EOF
+
+      # Границы CI (честно):
+      # - «Кейс B» DSL (30/30) требует живой CLI Langium + Node — закреплённые
+      #   пины в cases/dsl/golden/*.golden.* были сняты с неверным cwd
+      #   («File ... doesn't exist»), поэтому в CI не гоняются; полный прогон —
+      #   по CASE_B_DSL.md вручную.
+      # - Lox: в CI — зеркало (lox_py.py). loxeval и шитый остаток требуют
+      #   сборки субстрата — по CASE_C_LOX.md вручную.
+      # - Тесты 5–11 стенда гонятся в CI репозитория karliukou-double.
