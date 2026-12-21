@@ -5,8 +5,10 @@
 изменённая строка печатается. Оригиналы не трогаются."""
 import os
 
-SRC = "/home/user/craftinginterpreters/test/benchmark"
-DST = "/home/user/karliukou_double/bench/lox/bench_work"
+HERE = os.path.dirname(os.path.abspath(__file__))
+CI_ROOT = os.environ.get("CRAFTINGINTERPRETERS", "/home/user/craftinginterpreters")
+SRC = os.path.join(CI_ROOT, "test/benchmark")
+DST = os.path.join(HERE, "bench_work")
 os.makedirs(DST, exist_ok=True)
 
 PATCH = {

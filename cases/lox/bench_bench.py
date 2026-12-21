@@ -8,12 +8,13 @@ import os
 import subprocess
 import time
 
-HERE = "/home/user/karliukou_double/bench/lox"
+HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "bench_work")
 PROGS = ["fib.lox", "binary_trees.lox", "trees.lox", "method_call.lox",
          "properties.lox", "instantiation.lox", "invocation.lox", "zoo.lox",
          "equality.lox", "string_equality.lox"]
-JLOX = ["java", "-cp", "/home/user/craftinginterpreters/build/java",
+CI_ROOT = os.environ.get("CRAFTINGINTERPRETERS", "/home/user/craftinginterpreters")
+JLOX = ["java", "-cp", os.path.join(CI_ROOT, "build/java"),
         "com.craftinginterpreters.lox.Lox"]
 
 RUNNERS = {
