@@ -1,5 +1,7 @@
 # golden_tests — archive of fixed-protocol acceptance records
 
+[![CI](https://github.com/pkarliukou/golden-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/pkarliukou/golden-tests/actions/workflows/ci.yml)
+
 © Pavel Karliukou, 2026. Compiled 2026-12-18. **Language: English**
 (Russian versions: `*.ru.md`).
 License: code **Apache-2.0**, documents **CC BY 4.0** — see
@@ -10,6 +12,8 @@ License: code **Apache-2.0**, documents **CC BY 4.0** — see
 > **11 тестов**, вердикты — точные отношения («90/90»), решает байтовый
 > оракул-программа, никогда не модель. Внутри — документы, golden-данные и
 > код кейсов 1–4 (`cases/`). Полный разбор и команды — в `GOLDEN_TESTS.md`.
+> **Состояние:** CI зелёный (XSLT 90/90 + Lox 239/0/15/556 + внутренние
+> ссылки; границы — в `.github/workflows/ci.yml`), лицензия Apache-2.0.
 
 ## Contents
 
@@ -26,6 +30,15 @@ License: code **Apache-2.0**, documents **CC BY 4.0** — see
 Tests 5–11 run inside [`karliukou-double`](https://github.com/pkarliukou/karliukou-double)
 (commands in `GOLDEN_TESTS.md` §10). The cases also need `refal2c.py` from
 that stand — clone it next to this archive.
+
+## Continuous integration
+
+Every push runs the CI judge (see `.github/workflows/ci.yml`): the XSLT
+golden matrix (**90/90**), the official Lox suite on the mirror
+(**239 passed / 0 failed / 15 skipped / 556 expectations**) and internal
+markdown-link checks. Honest boundaries: the DSL live-CLI matrix and the
+Lox substrate builds (`loxeval`, stitched residual) run manually per the
+case dossiers; stand tests 5–11 are judged by the `karliukou-double` CI.
 
 ## Judge principle
 
