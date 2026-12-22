@@ -52,8 +52,10 @@ Area C. Third-party materials — NOT covered by areas A and B
 The following materials appear in this archive and remain under the terms
 of their respective licenses and the rights of their holders:
 
-  1. Saxon-HE 13 (saxon-he-13.0.jar, saxon.zip) — Saxonica Ltd.,
-     Mozilla Public License 2.0; notices in `cases/xt/lib/notices/`.
+  1. Saxon-HE 13 (saxon-he-13.0.jar et al.) — Saxonica Ltd.,
+     Mozilla Public License 2.0; NOT bundled in this repository — fetched
+     on demand by `cases/xt/fetch_saxon.sh` (pinned SHA-256) into
+     `cases/xt/lib/` (ignored); notices ship with that distribution.
   2. XSLT benchmark material by motif — Saxonica XT-Speedo / XSLTMark
      (https://github.com/Saxonica/XT-Speedo): style motifs and input shapes
      were used; the stylesheet and input files here are original

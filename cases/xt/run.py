@@ -23,8 +23,35 @@ BUILD = os.path.join(HERE, "build")
 INPUTS = os.path.join(HERE, "inputs")
 STYLES = ["copy", "select", "reverse", "wrap", "columns"]
 SIZES = [8, 16, 32, 64, 128, 256]
-SAXON_JARS = [os.path.join(HERE, "lib", f) for f in os.listdir(os.path.join(HERE, "lib")) if f.endswith(".jar")] \
-    if os.path.isdir(os.path.join(HERE, "lib")) else []
+def _saxon_jars():
+    """E3: Saxon-HE is fetched on demand (lib/ ignored), never bundled.
+    Prefer the main jar deterministically (listdir order is arbitrary and
+    saxon-he-xqj-*.jar must not shadow it)."""
+    lib = os.path.join(HERE, "lib")
+    if not os.path.isdir(lib):
+        return []
+    main_jar = os.path.join(lib, "saxon-he-13.0.jar")
+    if os.path.isfile(main_jar):
+        return [main_jar]
+    return sorted(os.path.join(lib, f) for f in os.listdir(lib) if f.endswith(".jar"))
+
+
+def ensure_saxon():
+    """Fetch the Saxon distribution on first use (best effort: the golden
+    matrix runs on lxml alone when Saxon is unavailable)."""
+    if os.path.isfile(os.path.join(HERE, "lib", "saxon-he-13.0.jar")):
+        return
+    fetch = os.path.join(HERE, "fetch_saxon.sh")
+    print("Saxon not found in lib/; fetching on demand (fetch_saxon.sh)…", flush=True)
+    try:
+        r = subprocess.run(["sh", fetch], capture_output=True, text=True, timeout=600)
+        if r.returncode != 0:
+            print("fetch_saxon failed (Saxon golden will be skipped): " + r.stderr[-500:], flush=True)
+    except Exception as e:  # network down etc. — lxml golden still runs
+        print(f"fetch_saxon failed (Saxon golden will be skipped): {e}", flush=True)
+
+
+SAXON_JARS = _saxon_jars()
 REPS = {8: 100, 16: 50, 32: 30, 64: 20, 128: 10, 256: 5}
 
 
@@ -108,6 +135,9 @@ def saxon_golden(style, inp):
 
 
 def main():
+    global SAXON_JARS
+    ensure_saxon()
+    SAXON_JARS = _saxon_jars()
     sh("python3 %s" % os.path.join(HERE, "gen_inputs.py"))
     if not build_all():
         print("СБОРКА НЕ ПРОШЛА"); sys.exit(1)

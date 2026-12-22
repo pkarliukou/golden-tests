@@ -3,6 +3,10 @@ _stand/
 /bench
 /cases/refal2c
 
+# E3: дистрибутив Saxon-HE не хранится в репозитории —
+# скачивается cases/xt/fetch_saxon.sh (pinned sha256) при первом запуске run.py
+cases/xt/lib/
+
 # артефакты прогонов
 **/build/
 cases/xt/tests/out/
