@@ -55,11 +55,21 @@ public archive (separate project, separate release).
 
 ## Third-party materials
 
-Saxon-HE 13 (MPL-2.0, notices in `cases/xt/lib/notices/`), XT-Speedo/XSLTMark
+Saxon-HE 13 (MPL-2.0; fetched on demand by `cases/xt/fetch_saxon.sh` — notices
+ship with the distribution), XT-Speedo/XSLTMark
 motifs (Saxonica), the official Lox test suite and benchmarks
 (munificent/craftinginterpreters, MIT), loxlox (Ben Hoyt, MIT), Langium
 arithmetics example (Eclipse Langium, MIT). Full terms: `LICENSE-POLICY.md`
 area C.
+
+## Consulting & contact
+
+The verification methodology behind these suites (golden oracles, dual-run
+equivalence, bench cross-checks) is available as a fixed-fee service —
+specialization audits, equivalence migrations, AI-code acceptance harnesses.
+Open an issue in the stand repository
+(<https://github.com/pkarliukou/karliukou-double>) or reach out at
+<https://github.com/pkarliukou>: first step is a free 20-minute triage call.
 
 ## Links
 
