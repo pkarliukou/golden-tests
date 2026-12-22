@@ -67,9 +67,9 @@ area C.
 The verification methodology behind these suites (golden oracles, dual-run
 equivalence, bench cross-checks) is available as a fixed-fee service —
 specialization audits, equivalence migrations, AI-code acceptance harnesses.
-Open an issue in the stand repository
-(<https://github.com/pkarliukou/karliukou-double>) or reach out at
-<https://github.com/pkarliukou>: first step is a free 20-minute triage call.
+Email <hello@pkarliukou.com> or open an issue in the stand repository
+(<https://github.com/pkarliukou/karliukou-double>): first step is a free
+20-minute triage call.
 
 ## Links
 
